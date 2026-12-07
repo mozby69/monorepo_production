@@ -132,6 +132,7 @@ export async function findAllUsers(
                                                     id: true,
                                                     code: true,
                                                     name: true,
+                                                    description:true,
                                                 },
                                             },
                                         },

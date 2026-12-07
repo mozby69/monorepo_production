@@ -1,5 +1,5 @@
 import { seedPermissions, seedUsers, seedRoles } from "./seeders";
-import { factoryUser } from "./factories";
+// import { factoryUser } from "./factories";
 
 async function main() {
     console.log("🌱 Starting database seed...");
@@ -7,9 +7,10 @@ async function main() {
     // Seed required/default data
     await seedPermissions();
     await seedRoles();
+    await seedUsers();
 
     // Development/test data
-    // await factoryUser();
+    //await factoryUser();
 
     console.log("✅ Database seed completed");
 }
