@@ -270,7 +270,7 @@ export function UserForm({
         </div>
 
         <p className="text-xs text-slate-500">
-          Select the roles that determine this user's access permissions.
+          Select the roles that determine this users access permissions.
         </p>
 
         <Controller
