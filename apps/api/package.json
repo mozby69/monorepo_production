@@ -11,7 +11,7 @@
     "lint:fix": "eslint . --fix",
     "create:user": "tsx prisma/factories/user.factory.ts",
     "setup:admin": "tsx prisma/scripts/create-admin.ts",
-    "test": "vitest",
+    "test": "vitest run --passWithNoTests",
     "test:run": "vitest run",
     "test:coverage": "vitest run --coverage",
     "prisma": "prisma",
