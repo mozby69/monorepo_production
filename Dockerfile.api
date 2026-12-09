@@ -54,7 +54,8 @@ RUN pnpm --filter @repo/shared build
 RUN pnpm --filter api build
 
 # Prepare production dependencies
-RUN pnpm deploy --legacy --filter api --prod /prod/api
+# Prepare production dependencies
+RUN pnpm --filter api --prod deploy /prod/api
 
 # Verify production dependencies
 RUN test -x /prod/api/node_modules/.bin/prisma \
@@ -77,17 +78,24 @@ ENV PATH="/app/node_modules/.bin:${PATH}"
 WORKDIR /app
 
 RUN apt-get update \
+    && apt-get upgrade -y \
     && apt-get install -y --no-install-recommends \
         openssl \
         ca-certificates \
     && rm -rf /var/lib/apt/lists/*
 
-# Create non-root application user
+# Remove unused npm and its vulnerable dependencies
+RUN rm -rf /usr/local/lib/node_modules/npm \
+    && rm -f /usr/local/bin/npm \
+             /usr/local/bin/npx
+
 RUN groupadd --system --gid 1001 nodejs \
     && useradd --system --uid 1001 --gid nodejs api \
     && mkdir -p /app/logs \
                 /app/storage/working-permits \
     && chown -R api:nodejs /app/logs /app/storage
+
+
 
 # Production package configuration
 COPY --from=builder --chown=api:nodejs \

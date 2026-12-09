@@ -60,6 +60,10 @@ RUN ls -la /app/apps/web/.next \
 # PRODUCTION RUNNER
 # ==========================================
 
+# ==========================================
+# PRODUCTION RUNNER
+# ==========================================
+
 FROM node:26-bookworm-slim AS runner
 
 ENV NODE_ENV=production
@@ -69,6 +73,20 @@ ENV HOSTNAME=0.0.0.0
 
 WORKDIR /app
 
+# Apply operating system security updates
+RUN apt-get update \
+    && apt-get upgrade -y \
+    && apt-get install -y --no-install-recommends \
+        openssl \
+        ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+
+# Remove unused npm and its vulnerable dependencies
+RUN rm -rf /usr/local/lib/node_modules/npm \
+    && rm -f /usr/local/bin/npm \
+             /usr/local/bin/npx
+
+# Create non-root application user
 RUN groupadd --system --gid 1001 nodejs \
     && useradd --system --uid 1001 --gid nodejs nextjs
 
