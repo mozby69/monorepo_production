@@ -1,7 +1,7 @@
 import { Router } from "express";
 import { authenticate } from "../../middleware/authenticate.middleware";
 import { me, logout, loginController, createUserController, getRoleController, getPermissionController, getUsersController, updateRolePermissionsController, updateUserController } from "./auth.controller";
-import { authRateLimiter } from "@/middleware/rate-limit.middleware";
+// import { authRateLimiter } from "@/middleware/rate-limit.middleware";
 
 const router = Router();
 
