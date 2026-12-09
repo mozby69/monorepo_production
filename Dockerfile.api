@@ -44,7 +44,7 @@ COPY apps/api apps/api
 COPY packages/shared packages/shared
 
 # Generate Prisma Client
-RUN DATABASE_URL="mysql://unused:unused@localhost:3306/unused" \
+RUN DATABASE_URL="postgresql://unused:unused@localhost:5432/unused" \
     pnpm --filter api generate
 
 # Build shared package
@@ -56,11 +56,9 @@ RUN pnpm --filter api build
 # Prepare production dependencies
 RUN pnpm deploy --legacy --filter api --prod /prod/api
 
+# Verify production dependencies
 RUN test -x /prod/api/node_modules/.bin/prisma \
     && test -x /prod/api/node_modules/.bin/tsx
-
-# Verify Prisma CLI is included
-RUN test -x /prod/api/node_modules/.bin/prisma
 
 # ==========================================
 # PRODUCTION RUNNER

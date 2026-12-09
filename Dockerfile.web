@@ -51,6 +51,11 @@ RUN pnpm --filter @repo/shared build
 # Build Next.js
 RUN pnpm --filter web build
 
+# Verify standalone production output
+RUN ls -la /app/apps/web/.next \
+    && test -d /app/apps/web/.next/standalone \
+    && test -f /app/apps/web/.next/standalone/apps/web/server.js
+
 # ==========================================
 # PRODUCTION RUNNER
 # ==========================================
