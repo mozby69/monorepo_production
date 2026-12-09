@@ -147,7 +147,7 @@ export async function updateUserWithRoles(
         name?: string;
         username?: string;
         password?: string;
-        isActive?: Boolean;
+        isActive?: boolean;
         roleIds?: number[];
     }
 ) {

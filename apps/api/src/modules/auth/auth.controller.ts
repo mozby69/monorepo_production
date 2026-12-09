@@ -24,7 +24,7 @@ export async function me(
 }
 
 export async function loginController(
-  req: Request<{}, {}, LoginDTO>,
+  req: Request<Record<string, never>, unknown, LoginDTO>,
   res: Response,
   next: NextFunction
 ) {
@@ -94,41 +94,45 @@ export async function createUserController(req: Request, res: Response, next: Ne
   }
 }
 
-export async function updateUserController(req: Request, res: Response, next: NextFunction) {
-  const userId = Number(req.params.id)
-
+export async function updateUserController(
+  req: Request,
+  res: Response,
+  next: NextFunction
+) {
   try {
-
     const userId = Number(req.params.id);
 
-    if (Number.isNaN(userId)) {
+    if (!Number.isSafeInteger(userId) || userId <= 0) {
       throw new AppError(
         "Invalid user ID",
         400,
-        ErrorCodes.VALIDATION_ERROR);
+        ErrorCodes.VALIDATION_ERROR
+      );
     }
 
-    const parsed = updateUserSchema.safeParse(req.body)
+    const parsed = updateUserSchema.safeParse(req.body);
 
     if (!parsed.success) {
       throw new AppError(
         "Validation failed",
         400,
-        ErrorCodes.VALIDATION_ERROR,
+        ErrorCodes.VALIDATION_ERROR
       );
     }
 
-    const user = await service.updateUserService(userId, parsed.data)
+    const user = await service.updateUserService(
+      userId,
+      parsed.data
+    );
 
     return sendSuccess(res, user, {
-      statusCode: 400,
-      message: "User succesfully updated",
-    })
+      statusCode: 200,
+      message: "User successfully updated",
+    });
   } catch (error) {
     next(error);
   }
 }
-
 export async function getRoleController(
   req: Request,
   res: Response,
@@ -184,7 +188,7 @@ export async function updateRolePermissionsController(
   try {
     const roleId = Number(req.params.id);
 
-    if (Number.isNaN(roleId)) {
+    if (!Number.isSafeInteger(roleId) || roleId <= 0) {
       throw new AppError(
         "Invalid role ID",
         400,

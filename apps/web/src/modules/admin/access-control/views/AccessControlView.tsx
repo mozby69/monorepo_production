@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useDisclosure } from "@/hooks/useDisclosure";
 import { AccessControlContent } from "./AccessControlContent";
 import { Skeleton } from "boneyard-js/react";
@@ -27,6 +27,7 @@ import { accessControlFixture } from "../fixtures/accessControlFixtures";
 import { getApiErrorMessage } from "@/lib/api/get-api-error-message";
 import { useAccessControlSocket } from "../hooks/useAccessControlSocket";
 import { Button } from "@/components/ui/Button";
+// import { Button } from "@/components/ui/Button";
 
 export default function AccessControlView() {
     useAccessControlSocket()
@@ -36,12 +37,12 @@ export default function AccessControlView() {
 
     const { mutateAsync: createUser, isPending: pendingCreateUser } = useCreateUser();
     const { mutateAsync: updateUser, isPending: pendingUpdateUser } = useUpdateUser();
-    const { mutateAsync: deleteUser, isPending: pendingDeleteUser } = useDeleteUser();
+    const { mutateAsync: deleteUser } = useDeleteUser();
 
     const { mutateAsync: createRole, isPending: pendingCreateRole } = useCreateRole();
     const { mutateAsync: updateRole, isPending: pendingUpdateRole } = useUpdateRole();
 
-    const { mutateAsync: updatePermissions, isPending: pendingUpdatePermission } = useUpdateRolePermissions();
+    const { mutateAsync: updatePermissions } = useUpdateRolePermissions();
 
     const rolesQuery = useRoles();
     const permissionsQuery = usePermissions();
@@ -112,7 +113,7 @@ export default function AccessControlView() {
         } catch (error) {
             SweetAlert.errorAlert(
                 "Failed",
-                "Failed to created role."
+                `Failed to created role ${error}`
             );
         }
     }
@@ -131,7 +132,7 @@ export default function AccessControlView() {
         } catch (error) {
             SweetAlert.errorAlert(
                 "Failed",
-                "Failed to update role."
+                `Failed to update role ${error}`
             );
         }
     }

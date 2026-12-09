@@ -5,7 +5,7 @@ import cookieParser from "cookie-parser";
 import routes from "./routes";
 import { corsOptions } from "./config/cors.config";
 import { requestLogger } from "@/middleware/request-logger.middleware";
-import { errorHandler } from "@/middleware/error-handler.middleware";
+// import { errorHandler } from "@/middleware/error-handler.middleware";
 import helmet from "helmet";
 
 const app = express();

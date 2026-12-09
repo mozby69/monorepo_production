@@ -1,7 +1,5 @@
 import {
     LayoutDashboard,
-    Users,
-    Truck,
     ClipboardList,
     Settings
 } from "lucide-react";
